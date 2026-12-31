@@ -1,49 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>敲鐘拿好禮｜三星智慧館新莊富國店</title>
-<style>
-  *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:radial-gradient(circle at 50% 0%,#27407c,#0b1533 55%,#050914);color:#fff;text-align:center;padding:28px 18px 40px}
-  .store{color:#ffd76a;font-weight:700;letter-spacing:.08em} h1{font-size:42px;margin:14px 0 6px} .sub{opacity:.88;margin:0 0 18px}
-  .bell{width:210px;height:210px;margin:18px auto;border-radius:50%;border:4px solid #ffd76a;background:radial-gradient(circle at 35% 30%,#fff2b0,#f5b921 55%,#a86a00);font-size:104px;line-height:210px;cursor:pointer;box-shadow:0 18px 50px rgba(0,0,0,.45);user-select:none;-webkit-tap-highlight-color:transparent}
-  .bell:active{transform:scale(.97)} .shake{animation:shake .45s ease} @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
-  .count{font-size:20px;font-weight:800;color:#ffd76a;min-height:28px}.card{max-width:520px;margin:22px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:22px;display:none}
-  .prize{font-size:30px;font-weight:900;color:#ffd76a;margin:8px 0}.note{font-size:14px;opacity:.82;line-height:1.6}.btn{margin-top:16px;border:0;border-radius:999px;background:#06c755;color:#fff;font-size:18px;font-weight:900;padding:14px 26px;cursor:pointer}
-</style>
-</head>
-<body>
-  <div class="store">三星智慧館・新莊富國店</div>
-  <h1>敲鐘拿好禮</h1>
-  <p class="sub">點金鐘三下：除舊歲、迎好運、拿好禮</p>
-  <div id="bell" class="bell" role="button" aria-label="敲鐘">🔔</div>
-  <div id="count" class="count">還差 3 下</div>
-  <section id="result" class="card">
-    <div>今年運勢</div>
-    <div id="fortune" class="prize"></div>
-    <div>抽中獎項（試作範例）</div>
-    <div id="prize" class="prize"></div>
-    <p class="note">正式獎項與兌換方式確認後更新。請勿截圖領獎，正式版會以 LINE 結果與店員兌換為準。</p>
-    <button class="btn" onclick="location.reload()">再試一次</button>
-  </section>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>敲鐘拿好禮｜三星智慧館新莊富國店</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;background:radial-gradient(circle at 50% 0,#24407c,#0b1533 62%);color:#fff;text-align:center;padding:28px 18px 40px}.store{color:#ffd76a;font-weight:800;letter-spacing:.08em}h1{font-size:44px;margin:14px 0 8px}.sub{color:#dbe7ff;margin:0 0 24px}.bell{width:min(72vw,320px);aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff3b0,#f5b921 58%,#c47f00);font-size:150px;box-shadow:0 18px 50px #0008,inset 0 0 0 8px #ffd76a;cursor:pointer}.bell:active{transform:scale(.97)}.shake{animation:shake .45s}@keyframes shake{20%{transform:rotate(5deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}}#msg{font-size:26px;font-weight:900;color:#ffd76a;min-height:36px;margin:20px}.card{display:none;max-width:520px;margin:0 auto;background:#ffffff18;border:1px solid #ffffff33;border-radius:24px;padding:24px}.fortune{font-size:38px;font-weight:900;color:#ffd76a}.prize{font-size:34px;font-weight:900}.serial{font-family:monospace;background:#0005;border-radius:12px;padding:10px;margin:14px 0}.note{color:#dbe7ff;line-height:1.6}.btn{display:block;width:100%;border:0;border-radius:999px;padding:15px 22px;margin-top:12px;font-size:18px;font-weight:900;cursor:pointer}.green{background:#06c755;color:#fff}.gold{background:#ffd76a;color:#3a2600}.ghost{background:#ffffff22;color:#fff}.stamp{display:none;color:#7dff9a;font-size:30px;font-weight:900;transform:rotate(-6deg);border:4px solid #7dff9a;border-radius:14px;padding:8px;margin:16px auto;width:fit-content}</style></head>
+<body><div class="store">三星智慧館・新莊富國店</div><h1>敲鐘拿好禮</h1><p class="sub">點金鐘三下：除舊歲、迎好運、拿好禮</p>
+<button id="bell" class="bell" aria-label="敲金鐘">🔔</button><div id="msg">點金鐘開始</div>
+<section id="result" class="card"><div>今年運勢</div><div id="fortune" class="fortune"></div><p>抽中獎項（試作範例）</p><div id="prize" class="prize"></div><div id="serial" class="serial"></div><div id="stamp" class="stamp">已兌換</div><p id="redeemTime" class="note"></p><p class="note">正式獎項與兌換方式確認後更新。請勿截圖領獎，正式版會以 LINE 結果與店員兌換為準。</p>
+<button id="backLine" class="btn green">回 LINE 看結果</button><button id="redeem" class="btn gold">店員兌換</button><button id="again" class="btn ghost">再試一次</button></section>
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
-if(window.liff){liff.init({liffId:"2013505776-oRUCtngQ"}).catch(function(){});}
-let n=0; const words=['除舊歲','迎好運','拿好禮'];
-const fortunes=['福星高照','財源廣進','平安順心','好運連連'];
+let liffReady=false;
+if(window.liff){liff.init({liffId:'2013505776-oRUCtngQ'}).then(()=>{liffReady=true}).catch(()=>{})}
+const fortunes=['財源廣進','好運連連','心想事成','平安順心','貴人相助'];
 const prizes=['配件折價券','免費保護貼','品牌小禮物','謝謝參加'];
-const bell=document.getElementById('bell'),count=document.getElementById('count');
-bell.addEventListener('click',()=>{
-  if(n>=3)return; n++; bell.classList.remove('shake'); void bell.offsetWidth; bell.classList.add('shake');
-  try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=660;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.1);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.15);}catch(e){}
-  count.textContent=n<3?words[n-1]+'！還差 '+(3-n)+' 下':'拿好禮！';
-  if(n===3){
-    document.getElementById('fortune').textContent=fortunes[Math.floor(Math.random()*fortunes.length)];
-    document.getElementById('prize').textContent=prizes[Math.floor(Math.random()*prizes.length)];
-    document.getElementById('result').style.display='block';
-  }
-});
-</script>
-</body>
-</html>
+let n=0,current=null;
+const bell=document.getElementById('bell'),msg=document.getElementById('msg'),result=document.getElementById('result');
+function sound(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.18,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+1)}catch(e){}}
+bell.onclick=()=>{if(n>=3)return;n++;sound();bell.classList.remove('shake');void bell.offsetWidth;bell.classList.add('shake');msg.textContent=['除舊歲！','迎好運！','拿好禮！'][n-1];
+if(n===3){const fortune=fortunes[Math.floor(Math.random()*fortunes.length)],prize=prizes[Math.floor(Math.random()*prizes.length)],serial='BELL-'+Date.now().toString(36).toUpperCase();current={fortune,prize,serial,redeemed:false};
+document.getElementById('fortune').textContent=fortune;document.getElementById('prize').textContent=prize;document.getElementById('serial').textContent='序號：'+serial;result.style.display='block';result.scrollIntoView({behavior:'smooth'})}};
+document.getElementById('again').onclick=()=>{n=0;current=null;result.style.display='none';msg.textContent='點金鐘開始';document.getElementById('stamp').style.display='none';document.getElementById('redeemTime').textContent='';window.scrollTo({top:0,behavior:'smooth'})};
+document.getElementById('redeem').onclick=()=>{if(!current||current.redeemed)return;const ok=confirm('店員確認兌換？');if(!ok)return;current.redeemed=true;document.getElementById('stamp').style.display='block';document.getElementById('redeemTime').textContent='兌換時間：'+new Date().toLocaleString('zh-TW')};
+document.getElementById('backLine').onclick=async()=>{if(window.liff&&liffReady&&liff.isInClient()){try{await liff.sendMessages([{type:'text',text:'敲鐘拿好禮結果\n運勢：'+current.fortune+'\n獎項：'+current.prize+'\n序號：'+current.serial}]);}catch(e){} liff.closeWindow();}else{alert('請從 LINE 裡打開這個活動，才能跳回 LINE。')}};
+</script></body></html>
