@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>敲鐘拿好禮｜三星智慧館新莊富國店</title>
+<style>
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:radial-gradient(circle at 50% 0%,#27407c,#0b1533 55%,#050914);color:#fff;text-align:center;padding:28px 18px 40px}
+  .store{color:#ffd76a;font-weight:700;letter-spacing:.08em} h1{font-size:42px;margin:14px 0 6px} .sub{opacity:.88;margin:0 0 18px}
+  .bell{width:210px;height:210px;margin:18px auto;border-radius:50%;border:4px solid #ffd76a;background:radial-gradient(circle at 35% 30%,#fff2b0,#f5b921 55%,#a86a00);font-size:104px;line-height:210px;cursor:pointer;box-shadow:0 18px 50px rgba(0,0,0,.45);user-select:none;-webkit-tap-highlight-color:transparent}
+  .bell:active{transform:scale(.97)} .shake{animation:shake .45s ease} @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}75%{transform:rotate(3deg)}}
+  .count{font-size:20px;font-weight:800;color:#ffd76a;min-height:28px}.card{max-width:520px;margin:22px auto 0;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:22px;padding:22px;display:none}
+  .prize{font-size:30px;font-weight:900;color:#ffd76a;margin:8px 0}.note{font-size:14px;opacity:.82;line-height:1.6}.btn{margin-top:16px;border:0;border-radius:999px;background:#06c755;color:#fff;font-size:18px;font-weight:900;padding:14px 26px;cursor:pointer}
+</style>
+</head>
+<body>
+  <div class="store">三星智慧館・新莊富國店</div>
+  <h1>敲鐘拿好禮</h1>
+  <p class="sub">點金鐘三下：除舊歲、迎好運、拿好禮</p>
+  <div id="bell" class="bell" role="button" aria-label="敲鐘">🔔</div>
+  <div id="count" class="count">還差 3 下</div>
+  <section id="result" class="card">
+    <div>今年運勢</div>
+    <div id="fortune" class="prize"></div>
+    <div>抽中獎項（試作範例）</div>
+    <div id="prize" class="prize"></div>
+    <p class="note">正式獎項與兌換方式確認後更新。請勿截圖領獎，正式版會以 LINE 結果與店員兌換為準。</p>
+    <button class="btn" onclick="location.reload()">再試一次</button>
+  </section>
+<script>
+let n=0; const words=['除舊歲','迎好運','拿好禮'];
+const fortunes=['福星高照','財源廣進','平安順心','好運連連'];
+const prizes=['配件折價券','免費保護貼','品牌小禮物','謝謝參加'];
+const bell=document.getElementById('bell'),count=document.getElementById('count');
+bell.addEventListener('click',()=>{
+  if(n>=3)return; n++; bell.classList.remove('shake'); void bell.offsetWidth; bell.classList.add('shake');
+  try{const ctx=new (window.AudioContext||window.webkitAudioContext)();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=660;g.gain.setValueAtTime(.18,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.1);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+1.15);}catch(e){}
+  count.textContent=n<3?words[n-1]+'！還差 '+(3-n)+' 下':'拿好禮！';
+  if(n===3){
+    document.getElementById('fortune').textContent=fortunes[Math.floor(Math.random()*fortunes.length)];
+    document.getElementById('prize').textContent=prizes[Math.floor(Math.random()*prizes.length)];
+    document.getElementById('result').style.display='block';
+  }
+});
+</script>
+</body>
+</html>
