@@ -27,7 +27,9 @@
     <p class="note">正式獎項與兌換方式確認後更新。請勿截圖領獎，正式版會以 LINE 結果與店員兌換為準。</p>
     <button class="btn" onclick="location.reload()">再試一次</button>
   </section>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 <script>
+if(window.liff){liff.init({liffId:"2013505776-oRUCtngQ"}).catch(function(){});}
 let n=0; const words=['除舊歲','迎好運','拿好禮'];
 const fortunes=['福星高照','財源廣進','平安順心','好運連連'];
 const prizes=['配件折價券','免費保護貼','品牌小禮物','謝謝參加'];
