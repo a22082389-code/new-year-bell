@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>店員兌換</title><script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script><style>body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#0b2450;padding:24px}main{max-width:520px;margin:40px auto;background:#fff;border-radius:24px;padding:28px;text-align:center}h2{color:#c40000}button{width:100%;background:#d92323;color:#fff;border:0;border-radius:999px;padding:16px;font-size:19px;font-weight:900}</style></head><body><main><h2>店員兌換</h2><p id="msg">兌換中…</p><button id="send" style="display:none">已兌換</button></main><script>
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbzhuf17_IyAOyJZpN-Yn1LM9jLJ-xkY8FD5HfDchid0tlrVt3juBFIjxNa2khZ709rG/exec';
+const serial=new URLSearchParams(location.search).get('serial')||'';
+let sent=false;
+async function sendRedeemed(){
+  if(sent)return;
+  try{
+    await liff.init({liffId:'2013505776-oRUCtngQ'});
+    await liff.sendMessages([{type:'text',text:'已兌換'}]);
+    sent=true;
+    fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'redeem',serial})}).catch(()=>{});
+    document.getElementById('msg').textContent='✓ 已兌換';
+    setTimeout(()=>liff.closeWindow(),600);
+  }catch(e){
+    document.getElementById('msg').textContent='請按下面按鈕再試一次';
+    document.getElementById('send').style.display='block';
+  }
+}
+document.getElementById('send').onclick=sendRedeemed;
+sendRedeemed();
+</script></body></html>
